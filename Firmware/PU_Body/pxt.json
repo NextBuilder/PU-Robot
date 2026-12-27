@@ -1,0 +1,8 @@
+{
+  "name": "PU Body",
+  "version": "1.0.0",
+  "dependencies": { "core": "*", "PU-Robot": "github:elecfreaks/pxt-PU-Robot" },
+  "files": ["main.ts"],
+  "preferredEditor": "tsprj",
+  "supportedTargets": ["microbit"]
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Set up PU</title>
+  <meta name="description" content="Install PU on an ESP32-S3 from your browser. Plug it in, enter your details, done.">
+  <meta property="og:title" content="Set up PU">
+  <meta property="og:description" content="Install PU on an ESP32-S3 from your browser. Plug it in, enter your details, done.">
+  <meta property="og:image" content="https://nextbuilder.github.io/PU-Robot/share.jpg">
+  <meta name="theme-color" content="#e3e5eb">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside class="stage" id="stage" aria-live="polite">
+    <div class="pu">
+      <img src="pu-off.webp" alt="PU, a small black robot with two large round eyes and a backpack" width="753" height="1034">
+      <img class="lit" src="pu-on.webp" alt="" width="753" height="1034">
+    </div>
+    <div class="mood"><strong id="mood">PU is asleep.</strong><span id="moodText">Let's wake it up.</span></div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="steps" id="steps" role="img" hidden><i></i><i></i><i></i><i></i></div>
+      <nav><a href="https://github.com/NextBuilder/PU-Robot/blob/main/Docs/Build-Guide.md" target="_blank" rel="noopener">Build guide</a><a href="https://github.com/NextBuilder/PU-Robot" target="_blank" rel="noopener">GitHub</a></nav>
+    </header>
+
+    <form id="form" novalidate autocomplete="off">
+      <section data-view="welcome">
+        <h1>Bring PU to life.</h1>
+        <p class="lead">Plug in the ESP32-S3, enter your details and install. No code. No Arduino.</p>
+        <p class="notice" id="unsupported" hidden>This browser can't talk to USB devices. Open this page in Chrome or Edge on a computer.</p>
+        <div class="choices" id="choices">
+          <button type="button" class="primary wide" data-mode="install">Set up PU</button>
+          <button type="button" class="row" data-mode="update"><span><b>Update the software</b>For a PU set up here. Keeps your details and its memories</span></button>
+          <button type="button" class="row" data-mode="details"><span><b>Change my details</b>New Wi-Fi, Gemini key, name or city</span></button>
+        </div>
+        <p class="fine"><span id="version"></span> <a class="quiet" href="credits.txt">Credits</a></p>
+      </section>
+
+      <section data-view="wifi" hidden>
+        <h1>Connect to Wi-Fi</h1>
+        <p class="lead">Use a 2.4 GHz network. PU can't see 5 GHz ones.</p>
+        <label>Network name<input id="ssid" maxlength="32" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+        <label>Password<span class="secret"><input id="pass" type="password" maxlength="63" spellcheck="false" autocapitalize="off" autocomplete="new-password"><button type="button" data-show="pass" aria-label="Show password">Show</button></span></label>
+      </section>
+
+      <section data-view="gemini" hidden>
+        <h1>Give PU a voice</h1>
+        <p class="lead">PU talks through Gemini 4 Live. The key is free and takes a minute.</p>
+        <p><a class="link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key from Google AI Studio</a></p>
+        <label>Gemini API key<span class="secret"><input id="key" type="password" maxlength="200" spellcheck="false" autocapitalize="off" autocomplete="off"><button type="button" data-show="key" aria-label="Show key">Show</button></span></label>
+        <p class="fine">Your details go from this page to your ESP32 over USB. The key is also checked once with Google. Nothing is stored here or sent to anyone else.</p>
+      </section>
+
+      <section data-view="you" hidden>
+        <h1>Introduce yourself</h1>
+        <p class="lead">PU uses this to greet you and make conversation.</p>
+        <div class="pair">
+          <label>Your name<input id="name" maxlength="30" autocomplete="off"></label>
+          <label>City and country<input id="city" maxlength="60" placeholder="Pune, India" autocomplete="off"></label>
+        </div>
+        <label>How PU should talk
+          <select id="lang">
+            <option value="friendly English">English</option>
+            <option value="friendly Hinglish">Hinglish</option>
+            <option value="friendly Hindi">Hindi</option>
+            <option value="other">Another language</option>
+          </select>
+        </label>
+        <label id="otherLang" hidden>Language<input id="language" maxlength="40" autocomplete="off"></label>
+        <label>About you <em>Optional</em><textarea id="about" rows="2" maxlength="160" placeholder="a student who loves robots and cricket"></textarea></label>
+        <p class="fine" id="zone"></p>
+      </section>
+
+      <section data-view="install" hidden>
+        <h1 id="installTitle">Plug PU in</h1>
+        <p class="lead" id="installLead">Connect the ESP32-S3 to this computer with a USB-C data cable.</p>
+        <label class="check"><input type="checkbox" id="safe"><span><b>The backpack switch is off</b>USB and the battery must never power PU at the same time.</span></label>
+        <label class="check" id="freshRow"><input type="checkbox" id="fresh"><span><b>Erase PU's memories too</b>Starts completely fresh. Leave this off to keep them.</span></label>
+        <p class="fine" id="portHint">Your browser will ask for a port. Choose <b>USB JTAG/serial debug unit</b>.</p>
+      </section>
+
+      <section data-view="working" hidden>
+        <h1 id="workTitle">Installing</h1>
+        <p class="lead" id="workText">Keep PU plugged in and this page open.</p>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i></i></div>
+        <p class="percent" id="percent"></p>
+      </section>
+
+      <section data-view="done" hidden>
+        <h1 id="doneTitle">PU is awake</h1>
+        <p class="lead" id="doneText"></p>
+        <a class="primary wide" id="dashboard" target="_blank" rel="noopener" hidden>Open PU's dashboard</a>
+        <button type="button" class="primary wide" id="fix" hidden>Change my details</button>
+        <div class="body" id="bodyCard">
+          <h2>Now PU's body</h2>
+          <p>The micro:bit inside PU needs its own program. Plug it in with its own USB cable, then drop this file on the <b>MICROBIT</b> drive.</p>
+          <a class="secondary" href="firmware/PU-Body.hex" download>Download PU-Body.hex</a>
+        </div>
+      </section>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <footer id="actions" hidden>
+        <button type="button" class="secondary" id="back">Back</button>
+        <button type="submit" class="primary" id="next">Continue</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>

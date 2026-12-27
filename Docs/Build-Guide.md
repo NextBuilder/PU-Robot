@@ -171,6 +171,8 @@ The micro:bit keeps PU's official walking and balancing code and adds a small li
 
 ### Step 2: Upload the body program
 
+> **Quick way:** the last screen of the [PU installer](https://nextbuilder.github.io/PU-Robot/) gives you `PU-Body.hex`. Drop it on the MICROBIT drive and go to step 3.
+
 1. Open [makecode.microbit.org](https://makecode.microbit.org) and click New Project. Name it PU Body.
 2. Click Extensions, paste `https://github.com/elecfreaks/pxt-PU-Robot` into the search box, and add the PU robot extension.
 3. Switch the editor from Blocks to JavaScript (toggle at the top).
@@ -190,6 +192,15 @@ The micro:bit keeps PU's official walking and balancing code and adds a small li
 1. Go to [Google AI Studio](https://aistudio.google.com/apikey), sign in and click Create API key.
 2. Copy the key. Keep it private: anyone with it can use your quota.
 3. The free tier is enough. Google lists no daily request limit for Gemini 4 Live, PU's main voice; the backup models have small daily limits. Offline features keep working either way.
+
+### Quick way: install from your browser
+
+1. Slide the backpack switch OFF and plug the ESP32-S3 into your computer.
+2. Open the [PU installer](https://nextbuilder.github.io/PU-Robot/) in Chrome or Edge and choose **Set up PU**.
+3. Enter your Wi-Fi, Gemini API key, name and city, then press **Connect and install**. Pick **USB JTAG/serial debug unit** when the browser asks.
+4. When it says PU is awake, go to step 7. For the bench test, open any serial monitor at 115200 baud.
+
+Steps 5 and 6 are for building the code yourself in Arduino IDE. If you fill in `config.h` there, those details are used instead of the installer's.
 
 ### Step 5: Set up Arduino IDE
 

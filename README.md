@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <a href="https://nextbuilder.github.io/PU-Robot/"><b>Install PU from your browser</b></a>
+</p>
+
+<p align="center">
   <a href="#overview">Overview</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#powered-by-gemini">Gemini</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#features">Features</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#the-backpack">Backpack</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#how-it-works">How it works</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#getting-started">Getting started</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="Docs/Build-Guide.md">Build guide</a>
 </p>
 
@@ -164,7 +168,32 @@ Power wiring and safety rules are in the [build guide](Docs/Build-Guide.md#wirin
 
 ## Getting started
 
-**You need** Arduino IDE 2, a free [Gemini API key](https://aistudio.google.com/apikey) and a 2.4 GHz Wi-Fi network.
+**Plug in. Fill in. Done.** The installer flashes PU straight from your browser. No code. No Arduino.
+
+**You need** Chrome or Edge on a computer, a USB-C data cable, a free [Gemini API key](https://aistudio.google.com/apikey) and a 2.4 GHz Wi-Fi network.
+
+> [!WARNING]
+> Switch the backpack **off** before you plug USB into the ESP32. Otherwise the computer's 5 V can flow straight into the battery.
+
+**1. Install the brain**
+
+Open the [PU installer](https://nextbuilder.github.io/PU-Robot/) and choose **Set up PU**. Enter your Wi-Fi, API key and name, connect the ESP32-S3 and press **Connect and install**.
+
+**2. Install the body**
+
+Download `PU-Body.hex` from the last screen and drop it on the micro:bit's `MICROBIT` drive.
+
+**3. Say hello**
+
+Unplug USB, switch the backpack on and talk to PU.
+
+Come back to the same page to update the software or change your details. Your Wi-Fi password and API key go over the USB cable to the ESP32-S3 and are never uploaded to this project. The page checks the API key once with Google.
+
+The [build guide](Docs/Build-Guide.md) covers wiring, bench tests, assembly, tuning and troubleshooting, step by step.
+
+<details>
+<summary><b>Build it yourself with Arduino</b></summary>
+<br>
 
 **1. Get the code**
 
@@ -192,14 +221,13 @@ Install **esp32 by Espressif** (3.1 or newer) and **ArduinoJson 7**, open `PU_Br
 | Partition Scheme | Huge APP (3MB No OTA/1MB SPIFFS) |
 | PSRAM | QSPI PSRAM |
 
-> [!WARNING]
-> Switch the backpack **off** before you plug USB into the ESP32. Otherwise the computer's 5 V can flow straight into the battery.
+Upload, open Serial Monitor at 115200 baud and type `status`.
 
-**5. Say hello**
+**5. Run the installer locally**
 
-Upload, open Serial Monitor at 115200 baud and type `status`. Then talk to PU.
+Put the compiled files in `Installer/firmware`, then run `npm ci` and `npm run build` in `Installer`. The [workflow](.github/workflows/firmware.yml) shows every step.
 
-The [build guide](Docs/Build-Guide.md) covers wiring, bench tests, assembly, tuning and troubleshooting, step by step.
+</details>
 
 <br>
 
@@ -210,6 +238,7 @@ PU-Robot
 ├── Firmware
 │   ├── PU_Brain     ESP32-S3 firmware (Arduino)
 │   └── PU_Body      micro:bit program (MakeCode)
+├── Installer        Browser installer (Web Serial)
 ├── 3D-Print         Backpack shell and front plate (STL)
 ├── CAD              Fusion 360 design and ESP32-S3-Zero model
 └── Docs             Step-by-step build guide
@@ -225,7 +254,7 @@ PU detects speech on the device. When it hears someone talking nearby, or you ho
 
 ## Credits
 
-PU Robot is a product of [ELECFREAKS](https://www.elecfreaks.com), and its movement runs on their [MakeCode extension](https://github.com/elecfreaks/pxt-PU-Robot). The ESP32-S3-Zero model in `CAD` belongs to [Waveshare](https://www.waveshare.com/wiki/ESP32-S3-Zero). Weather comes from [Open-Meteo](https://open-meteo.com). This is an independent project, not affiliated with or endorsed by ELECFREAKS, Waveshare or Google.
+PU Robot is a product of [ELECFREAKS](https://www.elecfreaks.com), and its movement runs on their [MakeCode extension](https://github.com/elecfreaks/pxt-PU-Robot). The picture of PU at the top comes from the same repository (MIT License, © ELECFREAKS). The installer uses Espressif's [esptool-js](https://github.com/espressif/esptool-js). The ESP32-S3-Zero model in `CAD` belongs to [Waveshare](https://www.waveshare.com/wiki/ESP32-S3-Zero). Weather comes from [Open-Meteo](https://open-meteo.com). This is an independent project, not affiliated with or endorsed by ELECFREAKS, Waveshare or Google.
 
 Released under the [MIT License](LICENSE).
 

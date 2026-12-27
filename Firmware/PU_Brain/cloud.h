@@ -56,7 +56,7 @@ namespace Cloud {
   inline bool online() { return WiFi.status() == WL_CONNECTED; }
 
   inline bool hasKey() {
-    return strlen(GEMINI_API_KEY) > 20 && strcmp(GEMINI_API_KEY, "YOUR_GEMINI_API_KEY") != 0;
+    return Settings::key.length() > 20 && !Settings::key.startsWith("YOUR_");
   }
 
   inline bool canTalk() { return online() && hasKey(); }
@@ -296,7 +296,7 @@ namespace Cloud {
     http.setTimeout(25000);
     if (!http.begin(client, url)) { lastCode = -1; return -1; }
     http.addHeader("Content-Type", "application/json");
-    http.addHeader("x-goog-api-key", GEMINI_API_KEY);
+    http.addHeader("x-goog-api-key", Settings::key);
     int code = http.POST((uint8_t*)body, len);
     if (code == 200) {
       if (sink) http.writeToStream(sink);
@@ -360,8 +360,8 @@ namespace Cloud {
 
   inline String fill(String s) {
     s.replace("%NAME%", Settings::s.name);
-    s.replace("%ABOUT%", String(OWNER_ABOUT));
-    s.replace("%LANG%", String(PU_LANGUAGE));
+    s.replace("%ABOUT%", Settings::about);
+    s.replace("%LANG%", Settings::lang);
     return s;
   }
 
@@ -780,9 +780,9 @@ namespace Cloud {
     WiFi.mode(WIFI_STA);
     WiFi.setHostname("pu");
     WiFi.setSleep(false);
-    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+    WiFi.begin(Settings::ssid.c_str(), Settings::pass.c_str());
     WiFi.setTxPower(WIFI_TX_POWER);
-    configTzTime(TIMEZONE, "pool.ntp.org", "time.google.com");
+    configTzTime(Settings::tz.c_str(), "pool.ntp.org", "time.google.com");
     reqQ = xQueueCreate(6, sizeof(Req));
     replyQ = xQueueCreate(2, sizeof(ChatReply*));
     xTaskCreatePinnedToCore(task, "cloud", 16384, nullptr, 1, nullptr, 0);

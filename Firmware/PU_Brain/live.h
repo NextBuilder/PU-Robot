@@ -234,7 +234,7 @@ namespace Live {
     for (int i = 0; i < 16; i++) r[i] = esp_random() & 255;
     char kb[28];
     kb[Cloud::b64enc(r, 16, kb)] = 0;
-    String req = String("GET ") + PATH + GEMINI_API_KEY + " HTTP/1.1\r\nHost: " + HOST +
+    String req = String("GET ") + PATH + Settings::key + " HTTP/1.1\r\nHost: " + HOST +
                  "\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: " + kb + "\r\nSec-WebSocket-Version: 13\r\n\r\n";
     if (!wr((const uint8_t*)req.c_str(), req.length())) return -1;
     String head;

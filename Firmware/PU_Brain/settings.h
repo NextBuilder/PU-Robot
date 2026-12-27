@@ -13,9 +13,21 @@ namespace Settings {
   inline Preferences prefs;
   inline volatile bool dirty = false;
   inline volatile uint32_t dirtyAt = 0;
+  inline String ssid, pass, key, about, lang, tz;
+
+  inline String detail(const char* name, const char* fromConfig) {
+    bool blank = strncmp(WIFI_SSID, "YOUR_", 5) == 0;
+    return blank ? prefs.getString(name, fromConfig) : String(fromConfig);
+  }
 
   inline void load() {
     prefs.begin("pu", false);
+    ssid = detail("ssid", WIFI_SSID);
+    pass = detail("pass", WIFI_PASSWORD);
+    key = detail("key", GEMINI_API_KEY);
+    about = detail("about", OWNER_ABOUT);
+    lang = detail("lang", PU_LANGUAGE);
+    tz = detail("tz", TIMEZONE);
     s.wakeH = prefs.getUChar("wakeH", DEF_WAKE_H);
     s.wakeM = prefs.getUChar("wakeM", DEF_WAKE_M);
     s.sleepH = prefs.getUChar("sleepH", DEF_SLEEP_H);
