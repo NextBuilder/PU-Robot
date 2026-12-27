@@ -1,0 +1,5 @@
+* text=auto
+*.f3d binary
+*.stl binary
+*.stp binary linguist-vendored
+Firmware/PU_Body/main.ts linguist-language=TypeScript
