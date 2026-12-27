@@ -114,7 +114,7 @@ Tick each part off before you start.
 
 The ESP32-S3-Zero uses only its side pins GP1–GP12, so nothing needs soldering to the bottom pads. All signals are 3.3 V, the same as the micro:bit, so no level shifter is needed.
 
-![Wiring diagram of the backpack: LiPo battery, TP4056 charger, slide switch, INMP441 microphone, ESP32-S3-Zero, MAX98357A amplifier, speaker, touch pad and the three wires to PU](../.github/assets/wiring.png)
+![Wiring diagram of the backpack: LiPo battery, TP4056 charger, slide switch, INMP441 microphone, ESP32-S3-Zero, MAX98357A amplifier and speaker](../.github/assets/wiring.jpg)
 
 ### Power path
 

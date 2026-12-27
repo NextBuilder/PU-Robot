@@ -147,7 +147,7 @@ flowchart LR
 | Protected LiPo, about 400 mAh, and SS12D00 switch | Power |
 | Copper foil, about 2 × 3 cm | Touch pad |
 
-<img src=".github/assets/wiring.png" alt="Wiring diagram of the backpack: LiPo battery, TP4056 charger, slide switch, INMP441 microphone, ESP32-S3-Zero, MAX98357A amplifier, speaker, touch pad and the three wires to PU" width="100%">
+<img src=".github/assets/wiring.jpg" alt="Wiring diagram of the backpack: LiPo battery, TP4056 charger, slide switch, INMP441 microphone, ESP32-S3-Zero, MAX98357A amplifier and speaker" width="100%">
 
 <details>
 <summary><b>Pin map</b></summary>
