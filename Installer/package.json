@@ -9,10 +9,12 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource-variable/dinish": "6.0.0",
+    "@fontsource-variable/nunito-sans": "6.0.0",
     "esptool-js": "0.8.0"
   },
   "devDependencies": {
+    "@iconify-json/mingcute": "1.2.10",
     "esbuild": "0.28.2"
   }
 }

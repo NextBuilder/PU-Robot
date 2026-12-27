@@ -8,24 +8,10 @@ const FLOWS = {
   details: ["wifi", "gemini", "you", "install"],
   update: ["install"]
 };
-const MOODS = {
-  welcome: ["PU is asleep.", "Let's wake it up.", 0],
-  wifi: ["PU is asleep.", "It needs a way online.", 0.06],
-  gemini: ["PU is stirring.", "It needs a voice.", 0.14],
-  you: ["PU is listening.", "It wants to know you.", 0.22],
-  install: ["Almost there.", "One cable to go.", 0.3]
-};
 
 const state = { mode: "install", view: "welcome", manifest: null, keyTrusted: "", busy: false };
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const bytes = (text) => new TextEncoder().encode(text).length;
-
-function mood(title, text, glow, awake = false) {
-  $("mood").textContent = title;
-  $("moodText").textContent = text;
-  $("stage").style.setProperty("--glow", glow);
-  $("stage").classList.toggle("awake", awake);
-}
 
 function fail(message, field) {
   $("error").textContent = message;
@@ -44,8 +30,11 @@ function show(view) {
   const flow = FLOWS[state.mode];
   const step = flow.indexOf(view);
   $("steps").hidden = step < 0 || flow.length < 2;
-  $("steps").setAttribute("aria-label", `Step ${step + 1} of ${flow.length}`);
-  [...$("steps").children].forEach((bar, i) => bar.classList.toggle("on", i <= step));
+  [...$("steps").children].forEach((item, i) => {
+    item.classList.toggle("past", i < step);
+    item.classList.toggle("now", i === step);
+    item.toggleAttribute("aria-current", i === step);
+  });
   $("actions").hidden = step < 0;
   $("next").textContent = view === "install" ? "Connect and install" : "Continue";
   $("next").disabled = view === "install" && !$("safe").checked;
@@ -58,7 +47,6 @@ function show(view) {
     }[state.mode];
     if (state.mode === "details") $("next").textContent = "Connect and save";
   }
-  if (MOODS[view]) mood(...MOODS[view]);
   document.querySelector(`[data-view=${view}] input:not([type=checkbox])`)?.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
@@ -144,13 +132,15 @@ function working(title, text, percent) {
   $("workText").textContent = text;
   $("bar").classList.toggle("busy", percent === undefined);
   $("bar").style.setProperty("--done", percent ?? 0);
-  $("bar").setAttribute("aria-valuenow", Math.round(percent ?? 0));
-  $("percent").textContent = percent === undefined ? "" : `${Math.round(percent)}%`;
+  if (percent === undefined) $("bar").removeAttribute("aria-valuenow");
+  else $("bar").setAttribute("aria-valuenow", Math.round(percent));
+  $("percent").textContent = percent === undefined ? "" : Math.round(percent);
 }
 
 function finish(result) {
   show("done");
   const wrongWifi = result.alive && !result.ip;
+  $("badge").className = `badge ${result.ip ? "online" : wrongWifi ? "offline" : "ready"}`;
   $("fix").hidden = !wrongWifi;
   $("dashboard").hidden = !result.ip;
   $("bodyCard").hidden = wrongWifi || state.mode === "details";
@@ -158,16 +148,13 @@ function finish(result) {
     $("dashboard").href = `http://${result.ip}`;
     $("doneTitle").textContent = "PU is awake";
     $("doneText").textContent = "It's online. Unplug the USB cable, switch the backpack on and say hello.";
-    mood("Hello.", "Say something to PU.", 1, true);
   } else if (wrongWifi) {
     const network = state.mode === "update" ? "the Wi-Fi" : $("ssid").value;
     $("doneTitle").textContent = "PU can't get online";
     $("doneText").textContent = `It's installed, but it couldn't join ${network}. Check the name and password, and that the network is 2.4 GHz.`;
-    mood("PU is awake.", "But it's offline.", 0.45);
   } else {
     $("doneTitle").textContent = "PU is ready";
     $("doneText").textContent = "Press RESET on the ESP32-S3 once to wake it. A minute later, its dashboard is at http://pu.local on the same Wi-Fi.";
-    mood("PU is ready.", "Press RESET to wake it.", 0.8);
   }
 }
 
@@ -185,17 +172,13 @@ async function run() {
   try {
     show("working");
     working("Getting ready", keep);
-    mood("PU is dreaming.", keep, 0.3);
     await flash(port, await files(), {
       eraseAll: state.mode === "install" && $("fresh").checked,
       onStage: (stage) => {
         if (stage === "connect") working("Finding PU", keep);
         if (stage === "erase") working("Starting fresh", "Erasing takes up to a minute.");
       },
-      onProgress: (percent) => {
-        working(verb, keep, percent);
-        $("stage").style.setProperty("--glow", 0.3 + percent * 0.005);
-      }
+      onProgress: (percent) => working(verb, keep, percent)
     });
     working("Waking PU", "It's joining your Wi-Fi. This takes up to a minute.");
     finish(await watch(port));
@@ -237,7 +220,7 @@ for (const button of document.querySelectorAll("[data-show]")) {
     const field = $(button.dataset.show);
     const hidden = field.type === "password";
     field.type = hidden ? "text" : "password";
-    button.textContent = hidden ? "Hide" : "Show";
+    button.setAttribute("aria-pressed", hidden);
   });
 }
 
@@ -249,7 +232,7 @@ $("safe").addEventListener("change", () => ($("next").disabled = !$("safe").chec
 $("lang").addEventListener("change", () => ($("otherLang").hidden = $("lang").value !== "other"));
 addEventListener("beforeunload", (event) => state.busy && event.preventDefault());
 
-$("zone").textContent = `Time zone: ${zone.replaceAll("_", " ")}, taken from this computer.`;
+$("zone").textContent = `Time zone: ${zone.replaceAll("_", " ").replace("Calcutta", "Kolkata")}, taken from this computer.`;
 if (/^Asia\/(Kolkata|Calcutta)$/.test(zone)) $("lang").value = "friendly Hinglish";
 
 async function start() {

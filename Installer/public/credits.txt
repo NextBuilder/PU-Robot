@@ -3,7 +3,7 @@ MIT License, Copyright (c) 2026 Next Builder
 https://github.com/NextBuilder/PU-Robot
 
 PU Robot picture and MakeCode extension
-From https://github.com/elecfreaks/pxt-PU-Robot, background removed and enlarged.
+From https://github.com/elecfreaks/pxt-PU-Robot, background removed and upscaled.
 
 MIT License
 
@@ -31,6 +31,14 @@ esptool-js
 Copyright Espressif Systems (Shanghai) CO LTD, Apache License 2.0
 https://github.com/espressif/esptool-js
 
-Inter
-Copyright The Inter Project Authors, SIL Open Font License 1.1
-https://github.com/rsms/inter
+Nunito Sans
+Copyright The Nunito Sans Project Authors, SIL Open Font License 1.1
+https://github.com/googlefonts/NunitoSans
+
+DINish
+Copyright The DINish Project Authors, SIL Open Font License 1.1
+https://github.com/playbeing/dinish
+
+MingCute Icons
+Copyright MingCute, Apache License 2.0
+https://github.com/Richard9394/MingCute

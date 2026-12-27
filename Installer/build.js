@@ -17,10 +17,15 @@ await build({
   minify: true,
   format: "esm",
   target: "es2022",
-  external: ["chevron.svg"],
   loader: { ".woff2": "file" },
   legalComments: "linked"
 });
+
+const { icons } = JSON.parse(await readFile("node_modules/@iconify-json/mingcute/icons.json", "utf8"));
+const icon = (name) => `<svg aria-hidden="true" viewBox="0 0 24 24">${icons[name].body}</svg>`;
+let page = await readFile("public/index.html", "utf8");
+for (const slot of new Set(page.match(/{{[a-z0-9-]+}}/g))) page = page.replaceAll(slot, icon(slot.slice(2, -2)));
+await writeFile("dist/index.html", page);
 
 const firmware = process.env.FIRMWARE_DIR ?? "firmware";
 await mkdir("dist/firmware", { recursive: true });

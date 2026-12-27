@@ -28,14 +28,7 @@ PU turns the [ELECFREAKS PU Robot](https://wiki.elecfreaks.com/en/microbit/robot
 
 The robot stays stock. Everything new lives in one 3D-printed backpack: an ESP32-S3, a microphone, a speaker and a battery. No subscription. No companion app. No phone needed.
 
-<table>
-  <tr>
-    <td width="230" align="center"><h3>Live</h3><sub>real-time voice,<br>hands-free</sub></td>
-    <td width="230" align="center"><h3>40</h3><sub>memories,<br>saved on the robot</sub></td>
-    <td width="230" align="center"><h3>3</h3><sub>wires between<br>brain and body</sub></td>
-    <td width="230" align="center"><h3>2</h3><sub>printed parts<br>in the backpack</sub></td>
-  </tr>
-</table>
+<img src=".github/assets/features.png" alt="Live: real-time voice, hands-free. 40 memories, saved on the robot. 3 wires between brain and body. 2 printed parts in the backpack." width="100%">
 
 <br>
 
@@ -91,7 +84,7 @@ Personality, reactions, reminders and the focus timer all run on the ESP32. Ever
 
 <br>
 
-<img src=".github/assets/dashboard.jpg" alt="PU's phone dashboard showing its mood, energy, focus timer and quick actions" width="100%">
+<img src=".github/assets/dashboard.jpg" alt="PU's dashboard on two phones: PU's mood, energy and quick actions, and today's focus, water, streak and to-do list" width="100%">
 
 Open `http://pu.local` on the same Wi-Fi. That's it.
 
@@ -256,7 +249,7 @@ PU detects speech on the device. When it hears someone talking nearby, or you ho
 
 ## Credits
 
-PU Robot is a product of [ELECFREAKS](https://www.elecfreaks.com), and its movement runs on their [MakeCode extension](https://github.com/elecfreaks/pxt-PU-Robot). The picture of PU at the top comes from the same repository (MIT License, © ELECFREAKS). The installer uses Espressif's [esptool-js](https://github.com/espressif/esptool-js). The ESP32-S3-Zero model in `CAD` belongs to [Waveshare](https://www.waveshare.com/wiki/ESP32-S3-Zero). Weather comes from [Open-Meteo](https://open-meteo.com). This is an independent project, not affiliated with or endorsed by ELECFREAKS, Waveshare or Google.
+PU Robot is a product of [ELECFREAKS](https://www.elecfreaks.com), and its movement runs on their [MakeCode extension](https://github.com/elecfreaks/pxt-PU-Robot). The picture of PU comes from the same repository (MIT License, © ELECFREAKS), upscaled. The installer uses Espressif's [esptool-js](https://github.com/espressif/esptool-js). Fonts are [Nunito Sans](https://github.com/googlefonts/NunitoSans) and [DINish](https://github.com/playbeing/dinish) (SIL OFL 1.1), icons are [MingCute](https://github.com/Richard9394/MingCute) (Apache 2.0). The ESP32-S3-Zero model in `CAD` belongs to [Waveshare](https://www.waveshare.com/wiki/ESP32-S3-Zero). Weather comes from [Open-Meteo](https://open-meteo.com). This is an independent project, not affiliated with or endorsed by ELECFREAKS, Waveshare or Google.
 
 Released under the [MIT License](LICENSE).
 
