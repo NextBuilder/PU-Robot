@@ -26,10 +26,10 @@ The robot stays stock. Everything new lives in one 3D-printed backpack: an ESP32
 
 <table>
   <tr>
-    <td width="25%" align="center"><h3>Live</h3><sub>real-time voice,<br>hands-free</sub></td>
-    <td width="25%" align="center"><h3>40</h3><sub>memories about you,<br>saved on the robot</sub></td>
-    <td width="25%" align="center"><h3>3</h3><sub>wires between<br>brain and body</sub></td>
-    <td width="25%" align="center"><h3>2</h3><sub>printed parts<br>in the whole backpack</sub></td>
+    <td width="230" align="center"><h3>Live</h3><sub>real-time voice,<br>hands-free</sub></td>
+    <td width="230" align="center"><h3>40</h3><sub>memories,<br>saved on the robot</sub></td>
+    <td width="230" align="center"><h3>3</h3><sub>wires between<br>brain and body</sub></td>
+    <td width="230" align="center"><h3>2</h3><sub>printed parts<br>in the backpack</sub></td>
   </tr>
 </table>
 
