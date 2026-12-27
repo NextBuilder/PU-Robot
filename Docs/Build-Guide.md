@@ -114,6 +114,8 @@ Tick each part off before you start.
 
 The ESP32-S3-Zero uses only its side pins GP1–GP12, so nothing needs soldering to the bottom pads. All signals are 3.3 V, the same as the micro:bit, so no level shifter is needed.
 
+![Wiring diagram of the backpack: LiPo battery, TP4056 charger, slide switch, INMP441 microphone, ESP32-S3-Zero, MAX98357A amplifier, speaker, touch pad and the three wires to PU](../.github/assets/wiring.png)
+
 ### Power path
 
 | From | To | Note |
@@ -158,6 +160,8 @@ On PU's expansion header, find the pins marked P14, P15 and G. If each pin has G
 3. Never connect PU's V (power) pin to the backpack. Only GND and the two signal wires go between them.
 4. Check battery polarity with a multimeter before soldering, and cover every joint with heat-shrink.
 5. Use only a LiPo with a protection board. Don't bend, crush or puncture it.
+6. Match the charge current to the battery. Many TP4056 modules ship set to 1 A, which is too fast for a 400 mAh cell. Check the RPROG resistor: about 5 kΩ gives roughly 250 mA. Follow the battery's own limit if it is lower.
+7. The amplifier's speaker outputs are not ground. Connect both only to the speaker.
 
 ## Steps 1–3: Prepare the body
 
