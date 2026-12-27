@@ -92,7 +92,7 @@ Open `http://pu.local` on the same Wi-Fi. That's it.
 
 ## The backpack
 
-<img src=".github/assets/backpack.jpg" alt="The backpack beside PU, open with every part in its slot, and closed with its front plate" width="100%">
+<img src=".github/assets/backpack.webp" alt="The backpack open with every part in its slot, and closed with its front plate" width="100%">
 
 <p align="center">
   <img src=".github/assets/assembly.webp" alt="Animation of the parts dropping into the backpack" width="100%">
@@ -249,7 +249,7 @@ PU detects speech on the device. When it hears someone talking nearby, or you ho
 
 ## Credits
 
-PU Robot is a product of [ELECFREAKS](https://www.elecfreaks.com), and its movement runs on their [MakeCode extension](https://github.com/elecfreaks/pxt-PU-Robot). The picture of PU comes from the same repository (MIT License, © ELECFREAKS), upscaled. The installer uses Espressif's [esptool-js](https://github.com/espressif/esptool-js). Fonts are [Nunito Sans](https://github.com/googlefonts/NunitoSans) and [DINish](https://github.com/playbeing/dinish) (SIL OFL 1.1), icons are [MingCute](https://github.com/Richard9394/MingCute) (Apache 2.0). The ESP32-S3-Zero model in `CAD` belongs to [Waveshare](https://www.waveshare.com/wiki/ESP32-S3-Zero). Weather comes from [Open-Meteo](https://open-meteo.com). This is an independent project, not affiliated with or endorsed by ELECFREAKS, Waveshare or Google.
+PU Robot is a product of [ELECFREAKS](https://www.elecfreaks.com), and its movement runs on their [MakeCode extension](https://github.com/elecfreaks/pxt-PU-Robot). The picture of PU comes from the same repository (MIT License, © ELECFREAKS), upscaled. The installer uses Espressif's [esptool-js](https://github.com/espressif/esptool-js). Fonts are [Nunito Sans](https://github.com/googlefonts/NunitoSans) and [DINish](https://github.com/playbeing/dinish) (SIL OFL 1.1), icons are [Phosphor](https://github.com/phosphor-icons/core) (MIT). The ESP32-S3-Zero model in `CAD` belongs to [Waveshare](https://www.waveshare.com/wiki/ESP32-S3-Zero). Weather comes from [Open-Meteo](https://open-meteo.com). This is an independent project, not affiliated with or endorsed by ELECFREAKS, Waveshare or Google.
 
 Released under the [MIT License](LICENSE).
 

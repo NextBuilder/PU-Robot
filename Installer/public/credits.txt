@@ -39,6 +39,6 @@ DINish
 Copyright The DINish Project Authors, SIL Open Font License 1.1
 https://github.com/playbeing/dinish
 
-MingCute Icons
-Copyright MingCute, Apache License 2.0
-https://github.com/Richard9394/MingCute
+Phosphor Icons
+Copyright Phosphor Icons, MIT License
+https://github.com/phosphor-icons/core
